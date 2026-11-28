@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>L’ŒIL VISIBLE DE FRANCO — Gestion de boutique</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">ŒV</div>
+      <div><h1>L’ŒIL VISIBLE DE FRANCO</h1><p>La gestion claire de votre boutique</p></div>
+    </div>
+    <div class="top-actions">
+      <span id="todayLabel" class="date-chip"></span>
+      <a class="btn btn-light" href="admin.html">Administration</a>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <p class="nav-label">MENU PRINCIPAL</p>
+      <button class="nav-item active" data-view="dashboard"><span>▦</span> Tableau de bord</button>
+      <button class="nav-item" data-view="sales"><span>＋</span> Enregistrer une vente</button>
+      <button class="nav-item" data-view="expenses"><span>−</span> Enregistrer une dépense</button>
+      <button class="nav-item" data-view="stock"><span>▤</span> Produits et stock</button>
+      <button class="nav-item" data-view="reports"><span>▥</span> Historique et rapports</button>
+      <div class="sidebar-note"><strong>Conseil du jour</strong><p>Enregistrez chaque vente et chaque dépense pour connaître le vrai résultat de votre boutique.</p></div>
+      <p class="sidebar-footer">Version locale • Données sur cet appareil</p>
+    </aside>
+
+    <main class="main-content">
+      <section class="view active" id="view-dashboard">
+        <div class="page-heading">
+          <div><p class="eyebrow">VUE D’ENSEMBLE</p><h2>Tableau de bord</h2><p class="muted">Suivez les chiffres de votre boutique en un coup d’œil.</p></div>
+          <label class="date-filter">Date à consulter <input type="date" id="dashboardDate"></label>
+        </div>
+        <div class="metrics">
+          <article class="metric metric-blue"><div class="metric-top"><span>Ventes du jour</span><span class="metric-icon">↗</span></div><strong id="kpiSales">0 FCFA</strong><small id="kpiSalesCount">0 vente enregistrée</small></article>
+          <article class="metric metric-orange"><div class="metric-top"><span>Dépenses du jour</span><span class="metric-icon">↘</span></div><strong id="kpiExpenses">0 FCFA</strong><small id="kpiExpenseCount">0 dépense enregistrée</small></article>
+          <article class="metric metric-green"><div class="metric-top"><span>Résultat estimé</span><span class="metric-icon">◆</span></div><strong id="kpiNet">0 FCFA</strong><small>Ventes moins dépenses enregistrées</small></article>
+          <article class="metric metric-purple"><div class="metric-top"><span>Produits en stock</span><span class="metric-icon">▤</span></div><strong id="kpiStock">0</strong><small id="kpiLowStock">Alerte stock bas</small></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel">
+            <div class="panel-heading"><div><h3>Dernières opérations</h3><p class="muted">Ventes et dépenses récentes</p></div><button class="text-button" data-goto="reports">Voir l’historique →</button></div>
+            <div class="table-wrap"><table><thead><tr><th>Date</th><th>Type</th><th>Détail</th><th>Montant</th></tr></thead><tbody id="recentOperations"><tr><td colspan="4" class="empty">Aucune opération pour le moment.</td></tr></tbody></table></div>
+          </article>
+          <article class="panel quick-panel">
+            <div class="panel-heading"><div><h3>Actions rapides</h3><p class="muted">Gagnez du temps</p></div></div>
+            <button class="quick-action" data-goto="sales"><span class="quick-icon blue">＋</span><span><strong>Nouvelle vente</strong><small>Enregistrer un encaissement</small></span><b>›</b></button>
+            <button class="quick-action" data-goto="expenses"><span class="quick-icon orange">−</span><span><strong>Nouvelle dépense</strong><small>Noter une sortie d’argent</small></span><b>›</b></button>
+            <button class="quick-action" data-goto="stock"><span class="quick-icon green">▤</span><span><strong>Ajouter un produit</strong><small>Mettre à jour le stock</small></span><b>›</b></button>
+            <div class="notice"><strong>À retenir</strong><p>Le résultat affiché est une estimation de trésorerie. Pour calculer le bénéfice réel, il faudra aussi suivre le coût d’achat des produits vendus.</p></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="view-sales">
+        <div class="page-heading"><div><p class="eyebrow">ENCAISSEMENTS</p><h2>Enregistrer une vente</h2><p class="muted">Chaque vente est enregistrée avec sa date.</p></div></div>
+        <div class="form-layout">
+          <article class="panel form-panel">
+            <h3>Nouvelle vente</h3>
+            <form id="saleForm">
+              <div class="form-grid">
+                <label> Date de la vente <input type="date" id="saleDate" required></label>
+                <label> Produit vendu <input type="text" id="saleProduct" placeholder="Ex. : Sucre, riz, savon" required list="productOptions"><datalist id="productOptions"></datalist></label>
+                <label> Quantité <input type="number" id="saleQty" min="1" step="1" value="1" required></label>
+                <label> Prix unitaire (FCFA) <input type="number" id="salePrice" min="0" step="1" placeholder="Ex. : 1000" required></label>
+                <label class="full-width"> Mode de paiement
+                  <select id="salePayment"><option>Espèces</option><option>Mobile Money</option><option>Carte / autre</option><option>À crédit</option></select>
+                </label>
+                <label class="full-width"> Note (facultatif) <input type="text" id="saleNote" placeholder="Nom du client ou commentaire"></label>
+              </div>
+              <div class="calculated-total"><span>Total de la vente</span><strong id="saleTotalPreview">0 FCFA</strong></div>
+              <button class="btn btn-primary btn-wide" type="submit">Enregistrer la vente</button>
+              <p class="form-message" id="saleMessage" role="status"></p>
+            </form>
+          </article>
+          <article class="panel info-panel"><div class="info-icon">✓</div><h3>Bon réflexe</h3><p>Enregistrez la vente juste après l’encaissement. Si le produit existe dans votre stock, sa quantité sera diminuée automatiquement.</p><div class="mini-stat"><span>Ventes enregistrées aujourd’hui</span><strong id="salesTodaySide">0 FCFA</strong></div></article>
+        </div>
+      </section>
+
+      <section class="view" id="view-expenses">
+        <div class="page-heading"><div><p class="eyebrow">SORTIES D’ARGENT</p><h2>Enregistrer une dépense</h2><p class="muted">Gardez une trace des dépenses de la boutique.</p></div></div>
+        <div class="form-layout">
+          <article class="panel form-panel">
+            <h3>Nouvelle dépense</h3>
+            <form id="expenseForm">
+              <div class="form-grid">
+                <label>Date de la dépense <input type="date" id="expenseDate" required></label>
+                <label>Catégorie <select id="expenseCategory"><option>Approvisionnement</option><option>Transport</option><option>Loyer</option><option>Électricité / eau</option><option>Salaire</option><option>Réparation</option><option>Communication</option><option>Autre</option></select></label>
+                <label class="full-width">Description <input type="text" id="expenseDescription" placeholder="Ex. : transport des marchandises" required></label>
+                <label>Montant (FCFA) <input type="number" id="expenseAmount" min="1" step="1" placeholder="Ex. : 5000" required></label>
+                <label>Mode de paiement <select id="expensePayment"><option>Espèces</option><option>Mobile Money</option><option>Banque</option><option>Autre</option></select></label>
+                <label class="full-width">Note (facultatif) <input type="text" id="expenseNote" placeholder="Détail supplémentaire"></label>
+              </div>
+              <button class="btn btn-primary btn-wide" type="submit">Enregistrer la dépense</button>
+              <p class="form-message" id="expenseMessage" role="status"></p>
+            </form>
+          </article>
+          <article class="panel info-panel expense-info"><div class="info-icon">−</div><h3>Exemples de dépenses</h3><ul class="simple-list"><li>Achats de marchandises</li><li>Transport et livraison</li><li>Loyer de la boutique</li><li>Électricité et eau</li><li>Réparations et fournitures</li></ul><div class="mini-stat"><span>Dépenses enregistrées aujourd’hui</span><strong id="expensesTodaySide">0 FCFA</strong></div></article>
+        </div>
+      </section>
+
+      <section class="view" id="view-stock">
+        <div class="page-heading"><div><p class="eyebrow">INVENTAIRE</p><h2>Produits et stock</h2><p class="muted">Ajoutez vos produits et surveillez les quantités restantes.</p></div></div>
+        <div class="stock-layout">
+          <article class="panel form-panel">
+            <h3>Ajouter un produit</h3>
+            <form id="productForm">
+              <div class="form-grid">
+                <label class="full-width">Nom du produit <input id="productName" type="text" placeholder="Ex. : Sac de riz 25 kg" required></label>
+                <label>Prix de vente (FCFA) <input id="productSellPrice" type="number" min="0" step="1" required placeholder="Ex. : 15000"></label>
+                <label>Coût d’achat unitaire (FCFA) <input id="productCostPrice" type="number" min="0" step="1" required placeholder="Ex. : 12000"></label>
+                <label>Quantité en stock <input id="productQty" type="number" min="0" step="1" required value="0"></label>
+                <label>Seuil d’alerte <input id="productThreshold" type="number" min="0" step="1" value="5" required></label>
+              </div>
+              <button class="btn btn-primary btn-wide" type="submit">Ajouter le produit</button>
+              <p class="form-message" id="productMessage" role="status"></p>
+            </form>
+          </article>
+          <article class="panel"><div class="panel-heading"><div><h3>État du stock</h3><p class="muted">Les produits sous le seuil sont signalés.</p></div><input class="search-input" id="stockSearch" placeholder="Rechercher un produit…"></div>
+            <div class="table-wrap"><table><thead><tr><th>Produit</th><th>Prix vente</th><th>Coût achat</th><th>Quantité</th><th>État</th><th>Action</th></tr></thead><tbody id="stockTable"><tr><td colspan="6" class="empty">Aucun produit ajouté.</td></tr></tbody></table></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="view-reports">
+        <div class="page-heading"><div><p class="eyebrow">SUIVI DES ACTIVITÉS</p><h2>Historique et rapports</h2><p class="muted">Filtrez les opérations par période et exportez vos données.</p></div></div>
+        <article class="panel report-panel">
+          <div class="filters-row">
+            <label>Du <input type="date" id="reportFrom"></label>
+            <label>Au <input type="date" id="reportTo"></label>
+            <label>Type <select id="reportType"><option value="all">Toutes les opérations</option><option value="sale">Ventes seulement</option><option value="expense">Dépenses seulement</option></select></label>
+            <button class="btn btn-primary" id="applyReport" type="button">Afficher</button>
+            <button class="btn btn-outline" id="exportCsv" type="button">Exporter CSV</button>
+            <button class="btn btn-outline" id="printReport" type="button">Imprimer</button>
+          </div>
+          <div class="report-summary"><div><span>Total des ventes</span><strong id="reportSales">0 FCFA</strong></div><div><span>Total des dépenses</span><strong id="reportExpenses">0 FCFA</strong></div><div><span>Différence</span><strong id="reportNet">0 FCFA</strong></div></div>
+          <div class="table-wrap"><table><thead><tr><th>Date</th><th>Type</th><th>Détail</th><th>Paiement</th><th>Montant</th><th>Action</th></tr></thead><tbody id="reportTable"><tr><td colspan="6" class="empty">Aucune opération à afficher.</td></tr></tbody></table></div>
+        </article>
+        <article class="panel backup-panel"><div><h3>Sauvegarder vos données</h3><p class="muted">Exportez une copie JSON pour la conserver ou la réimporter plus tard.</p></div><div class="backup-actions"><button class="btn btn-outline" id="backupData" type="button">Télécharger une sauvegarde</button><label class="btn btn-outline file-label">Restaurer une sauvegarde<input id="restoreFile" type="file" accept=".json,application/json" hidden></label></div><p class="form-message" id="backupMessage" role="status"></p></article>
+      </section>
+
+      <footer class="main-footer">© <span id="yearLabel"></span> L’ŒIL VISIBLE DE FRANCO <span>•</span> Gestion de boutique</footer>
+    </main>
+  </div>
+  <script>
+  (() => {
+    const STORAGE_KEY = "oeilVisibleFrancoDataV1";
+    const today = new Date().toLocaleDateString("en-CA");
+    const $ = (id) => document.getElementById(id);
+    const money = (n) => new Intl.NumberFormat("fr-FR", {maximumFractionDigits: 0}).format(Number(n) || 0) + " FCFA";
+    const safe = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    let data = loadData();
+
+    function loadData() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved && Array.isArray(saved.sales) && Array.isArray(saved.expenses) && Array.isArray(saved.products)) return saved;
+      } catch(e) {}
+      return {sales: [], expenses: [], products: []};
+    }
+    function save() { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); renderAll(); }
+    function dateNow() { return new Date().toLocaleDateString("en-CA"); }
+    function initDates() {
+      ["dashboardDate","saleDate","expenseDate","reportFrom","reportTo"].forEach(id => { if ($(id)) $(id).value = today; });
+      $("yearLabel").textContent = new Date().getFullYear();
+      $("todayLabel").textContent = new Date().toLocaleDateString("fr-FR", {weekday:"short",day:"2-digit",month:"short",year:"numeric"});
+    }
+    function setView(name) {
+      document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + name));
+      document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.view === name));
+      window.scrollTo({top:0, behavior:"smooth"});
+      if (name === "reports") renderReport();
+    }
+    document.querySelectorAll("[data-view]").forEach(b => b.addEventListener("click", () => setView(b.dataset.view)));
+    document.querySelectorAll("[data-goto]").forEach(b => b.addEventListener("click", () => setView(b.dataset.goto)));
+
+    $("saleQty").addEventListener("input", updateSalePreview);
+    $("salePrice").addEventListener("input", updateSalePreview);
+    function updateSalePreview() { $("saleTotalPreview").textContent = money((Number($("saleQty").value)||0) * (Number($("salePrice").value)||0)); }
+
+    $("saleForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const productName = $("saleProduct").value.trim();
+      const qty = Number($("saleQty").value);
+      const price = Number($("salePrice").value);
+      if (!productName || qty <= 0 || price < 0) return;
+      const product = data.products.find(p => p.name.toLocaleLowerCase() === productName.toLocaleLowerCase());
+      if (product && product.qty < qty) {
+        if (!confirm("Le stock de ce produit est inférieur à la quantité vendue. Enregistrer quand même ?")) return;
+      }
+      if (product) product.qty = Math.max(0, product.qty - qty);
+      data.sales.push({id: makeId(), date:$("saleDate").value, product:productName, qty, price, amount:qty*price, payment:$("salePayment").value, note:$("saleNote").value.trim(), createdAt:new Date().toISOString()});
+      $("saleMessage").textContent = "Vente enregistrée avec succès.";
+      $("saleMessage").className = "form-message success";
+      $("saleForm").reset(); $("saleDate").value = today; $("saleQty").value = 1; updateSalePreview(); save();
+    });
+
+    $("expenseForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const amount = Number($("expenseAmount").value);
+      if (amount <= 0) return;
+      data.expenses.push({id:makeId(), date:$("expenseDate").value, category:$("expenseCategory").value, description:$("expenseDescription").value.trim(), amount, payment:$("expensePayment").value, note:$("expenseNote").value.trim(), createdAt:new Date().toISOString()});
+      $("expenseMessage").textContent = "Dépense enregistrée avec succès.";
+      $("expenseMessage").className = "form-message success";
+      $("expenseForm").reset(); $("expenseDate").value = today; save();
+    });
+
+    $("productForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const name = $("productName").value.trim();
+      if (!name) return;
+      const existing = data.products.find(p => p.name.toLocaleLowerCase() === name.toLocaleLowerCase());
+      if (existing) {
+        existing.qty += Number($("productQty").value);
+        existing.sellPrice = Number($("productSellPrice").value);
+        existing.costPrice = Number($("productCostPrice").value);
+        existing.threshold = Number($("productThreshold").value);
+        $("productMessage").textContent = "Produit existant mis à jour : quantité ajoutée au stock.";
+      } else {
+        data.products.push({id:makeId(), name, sellPrice:Number($("productSellPrice").value), costPrice:Number($("productCostPrice").value), qty:Number($("productQty").value), threshold:Number($("productThreshold").value)});
+        $("productMessage").textContent = "Produit ajouté au stock.";
+      }
+      $("productMessage").className = "form-message success";
+      $("productForm").reset(); $("productQty").value = 0; $("productThreshold").value = 5; save();
+    });
+
+    function makeId() { return Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
+    function sum(list) { return list.reduce((a,x)=>a+Number(x.amount||0),0); }
+    function allOps() {
+      return [
+        ...data.sales.map(x=>({...x,type:"sale",detail:`${x.product} × ${x.qty}`})),
+        ...data.expenses.map(x=>({...x,type:"expense",detail:`${x.category} — ${x.description}`}))
+      ].sort((a,b)=>(b.date||"").localeCompare(a.date||"") || (b.createdAt||"").localeCompare(a.createdAt||""));
+    }
+    function renderDashboard() {
+      const d = $("dashboardDate").value || today;
+      const sales = data.sales.filter(x=>x.date===d), expenses = data.expenses.filter(x=>x.date===d);
+      $("kpiSales").textContent = money(sum(sales)); $("kpiSalesCount").textContent = `${sales.length} vente${sales.length>1?"s":""} enregistrée${sales.length>1?"s":""}`;
+      $("kpiExpenses").textContent = money(sum(expenses)); $("kpiExpenseCount").textContent = `${expenses.length} dépense${expenses.length>1?"s":""} enregistrée${expenses.length>1?"s":""}`;
+      $("kpiNet").textContent = money(sum(sales)-sum(expenses));
+      $("kpiStock").textContent = data.products.reduce((a,p)=>a+Number(p.qty||0),0);
+      const low = data.products.filter(p=>p.qty<=p.threshold).length;
+      $("kpiLowStock").textContent = low ? `${low} produit${low>1?"s":""} à réapprovisionner` : "Aucune alerte de stock";
+      $("salesTodaySide").textContent = money(sum(data.sales.filter(x=>x.date===today)));
+      $("expensesTodaySide").textContent = money(sum(data.expenses.filter(x=>x.date===today)));
+      const ops = allOps().slice(0,7);
+      $("recentOperations").innerHTML = ops.length ? ops.map(x=>`<tr><td>${safe(x.date)}</td><td><span class="tag ${x.type}">${x.type==="sale"?"Vente":"Dépense"}</span></td><td>${safe(x.detail)}</td><td class="${x.type==="sale"?"amount-positive":"amount-negative"}">${x.type==="sale"?"+":"−"} ${money(x.amount)}</td></tr>`).join("") : '<tr><td colspan="4" class="empty">Aucune opération pour le moment.</td></tr>';
+    }
+    function renderStock() {
+      const q = ($("stockSearch").value||"").toLocaleLowerCase();
+      const products = data.products.filter(p=>p.name.toLocaleLowerCase().includes(q));
+      $("stockTable").innerHTML = products.length ? products.map(p=>`<tr><td><strong>${safe(p.name)}</strong></td><td>${money(p.sellPrice)}</td><td>${money(p.costPrice)}</td><td>${p.qty}</td><td>${p.qty<=p.threshold?'<span class="tag warning">Stock bas</span>':'<span class="tag good">Disponible</span>'}</td><td><button class="small-button" data-restock="${p.id}">+ Stock</button> <button class="small-button danger-text" data-delete-product="${p.id}">Supprimer</button></td></tr>`).join("") : '<tr><td colspan="6" class="empty">Aucun produit trouvé.</td></tr>';
+      $("productOptions").innerHTML = data.products.map(p=>`<option value="${safe(p.name)}"></option>`).join("");
+      document.querySelectorAll("[data-restock]").forEach(b=>b.addEventListener("click",()=>{
+        const p=data.products.find(x=>x.id===b.dataset.restock); if(!p)return;
+        const n=prompt(`Quantité à ajouter au stock de « ${p.name} » :`,"1");
+        if(n===null)return; const qty=Number(n);
+        if(!Number.isInteger(qty)||qty<=0){alert("Entrez une quantité entière supérieure à zéro.");return;}
+        p.qty+=qty; save();
+      }));
+      document.querySelectorAll("[data-delete-product]").forEach(b=>b.addEventListener("click",()=>{
+        const p=data.products.find(x=>x.id===b.dataset.deleteProduct); if(!p)return;
+        if(confirm(`Supprimer le produit « ${p.name} » du stock ? Les ventes passées restent dans l’historique.`)){data.products=data.products.filter(x=>x.id!==p.id);save();}
+      }));
+    }
+    function renderReport() {
+      const from=$("reportFrom").value, to=$("reportTo").value, type=$("reportType").value;
+      const ops=allOps().filter(x=>(!from||x.date>=from)&&(!to||x.date<=to)&&(type==="all"||x.type===type));
+      const sales=ops.filter(x=>x.type==="sale"), expenses=ops.filter(x=>x.type==="expense");
+      $("reportSales").textContent=money(sum(sales)); $("reportExpenses").textContent=money(sum(expenses)); $("reportNet").textContent=money(sum(sales)-sum(expenses));
+      $("reportTable").innerHTML=ops.length?ops.map(x=>`<tr><td>${safe(x.date)}</td><td><span class="tag ${x.type}">${x.type==="sale"?"Vente":"Dépense"}</span></td><td>${safe(x.detail)}${x.note?`<small class="table-note">${safe(x.note)}</small>`:""}</td><td>${safe(x.payment||"—")}</td><td class="${x.type==="sale"?"amount-positive":"amount-negative"}">${x.type==="sale"?"+":"−"} ${money(x.amount)}</td><td><button class="small-button danger-text" data-delete-op="${x.type}:${x.id}">Supprimer</button></td></tr>`).join(""):'<tr><td colspan="6" class="empty">Aucune opération pour cette période.</td></tr>';
+      document.querySelectorAll("[data-delete-op]").forEach(b=>b.addEventListener("click",()=>{
+        if(!confirm("Supprimer définitivement cette opération ?"))return;
+        const [t,id]=b.dataset.deleteOp.split(":");
+        if(t==="sale") data.sales=data.sales.filter(x=>x.id!==id); else data.expenses=data.expenses.filter(x=>x.id!==id);
+        save(); renderReport();
+      }));
+    }
+    $("dashboardDate").addEventListener("change",renderDashboard);
+    $("stockSearch").addEventListener("input",renderStock);
+    $("applyReport").addEventListener("click",renderReport);
+    $("exportCsv").addEventListener("click",()=>{
+      const from=$("reportFrom").value,to=$("reportTo").value,type=$("reportType").value;
+      const ops=allOps().filter(x=>(!from||x.date>=from)&&(!to||x.date<=to)&&(type==="all"||x.type===type));
+      const rows=[["Date","Type","Détail","Paiement","Montant FCFA","Note"],...ops.map(x=>[x.date,x.type==="sale"?"Vente":"Dépense",x.detail,x.payment||"",x.amount,x.note||""])];
+      const csv="\uFEFF"+rows.map(r=>r.map(v=>`"${String(v??"").replace(/"/g,'""')}"`).join(";")).join("\r\n");
+      downloadFile(csv,"historique-oeil-visible.csv","text/csv;charset=utf-8;");
+    });
+    $("printReport").addEventListener("click",()=>window.print());
+    $("backupData").addEventListener("click",()=>{
+      downloadFile(JSON.stringify(data,null,2),`sauvegarde-oeil-visible-${today}.json`,"application/json");
+      $("backupMessage").textContent="Sauvegarde téléchargée. Conservez ce fichier en lieu sûr."; $("backupMessage").className="form-message success";
+    });
+    $("restoreFile").addEventListener("change",async e=>{
+      const file=e.target.files[0]; if(!file)return;
+      try {
+        const parsed=JSON.parse(await file.text());
+        if(!Array.isArray(parsed.sales)||!Array.isArray(parsed.expenses)||!Array.isArray(parsed.products))throw new Error("format");
+        if(!confirm("La restauration remplacera les données actuelles. Avez-vous une sauvegarde de sécurité ?"))return;
+        data=parsed;save();$("backupMessage").textContent="Sauvegarde restaurée."; $("backupMessage").className="form-message success";
+      } catch(err){alert("Fichier invalide. Choisissez une sauvegarde JSON créée par ce site.");}
+      e.target.value="";
+    });
+    function downloadFile(content,name,type){const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);}
+    function renderAll(){renderDashboard();renderStock();renderReport();}
+    initDates(); updateSalePreview(); renderAll();
+  })();
+  </script>
+</body>
+</html>

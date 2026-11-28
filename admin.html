@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administration — L’Œil Visible de Franco</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="admin-page">
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">ŒV</div><div><h1>L’ŒIL VISIBLE DE FRANCO</h1><p>Espace d’administration</p></div></div>
+    <a class="btn btn-light" href="index.html">← Retour au tableau de bord</a>
+  </header>
+  <main class="admin-container">
+    <div class="page-heading"><div><p class="eyebrow">PARAMÈTRES ET CONSEILS</p><h2>Administration du site</h2><p class="muted">Retrouvez les fonctions de sauvegarde et les informations importantes.</p></div></div>
+    <div class="admin-cards">
+      <article class="panel"><div class="admin-card-icon">▦</div><h3>Gestion de la boutique</h3><p>Utilisez le tableau de bord pour enregistrer les ventes, noter les dépenses, gérer les produits et consulter les rapports par date.</p><a class="btn btn-primary" href="index.html">Ouvrir la gestion</a></article>
+      <article class="panel"><div class="admin-card-icon">⇩</div><h3>Sauvegarde des données</h3><p>Les données sont conservées dans le navigateur de cet ordinateur. Dans « Historique et rapports », téléchargez régulièrement une sauvegarde JSON.</p><a class="btn btn-outline" href="index.html">Aller aux rapports</a></article>
+      <article class="panel"><div class="admin-card-icon">!</div><h3>Important pour la sécurité</h3><p>Cette première version fonctionne localement, sans compte utilisateur ni serveur. Les données ne sont pas automatiquement synchronisées entre plusieurs appareils.</p><p>Pour une utilisation professionnelle à plusieurs vendeurs, il faudra ensuite installer un serveur, une base de données et une vraie connexion sécurisée.</p></article>
+    </div>
+    <article class="panel admin-welcome"><h3>Prochaines améliorations possibles</h3><ul class="simple-list"><li>Comptes distincts pour le propriétaire et les vendeurs</li><li>Suivi des dettes des clients et des remboursements</li><li>Ouverture et fermeture de caisse avec fond de caisse</li><li>Calcul du bénéfice en tenant compte du coût d’achat des marchandises</li><li>Impression de reçus et rapports journaliers</li><li>Sauvegarde en ligne pour retrouver les données sur plusieurs appareils</li></ul></article>
+    <p class="main-footer admin-footer">© <span id="year"></span> L’ŒIL VISIBLE DE FRANCO</p>
+  </main>
+  <script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+</body>
+</html>
